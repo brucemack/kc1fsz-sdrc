@@ -1,13 +1,15 @@
 Releases
 ========
 
-* v1 2025-11-22 - Installed at the W1TZK Repeate site.
+* v1 2025-11-22 - Installed at the W1TZK Repeater site.
 * v1.1 2025-11-23 
     - Eliminated a lockout problem. Previously, any activity during the lockout
     would extend the lockout period. Now the lockout starts after timeout and
     will not be extended.
     - Raised the CW ID frequency to 600 Hz.
-    
+* v1.2 2026-12-01
+    - Branch 1.2 started from v1.1 tag
+    - Adjusted RP2350 pin assignments based on digital-3 board.
 
 Dev Environment Setup Notes
 ===========================
