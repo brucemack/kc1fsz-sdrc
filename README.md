@@ -7,7 +7,7 @@ Releases
     would extend the lockout period. Now the lockout starts after timeout and
     will not be extended.
     - Raised the CW ID frequency to 600 Hz.
-* v1.2 2026-12-01
+* v1.2.0 2026-12-01
     - Branch 1.2 started from v1.1 tag
     - Adjusted RP2350 pin assignments based on digital-3 board.
 
