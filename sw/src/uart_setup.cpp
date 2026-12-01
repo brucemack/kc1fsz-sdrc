@@ -38,6 +38,8 @@
 
 using namespace std;
 
+unsigned RxFrameCount = 0;
+
 namespace kc1fsz {
 
 #define NETWORK_BAUD (460800)
@@ -251,6 +253,7 @@ void networkAudioReceiveIfAvailable(receive_processor cb) {
         // buffer. The header byte/CRC are NOT included.
         [cb](const uint8_t* decodedBuf, unsigned decodedLen) {
             cb(decodedBuf, decodedLen);
+            RxFrameCount++;
         }
     );
     // Check if there is anything waiting to go out

@@ -106,6 +106,7 @@ static const char* VERSION = "V1.2 2026-01-31";
 //
 static uint32_t longestLoop = 0;
 extern uint32_t longestIsr;
+extern unsigned RxFrameCount;
 
 // ===========================================================================
 // RUNTIME OBJECTS
@@ -428,9 +429,10 @@ int main(int argc, const char** argv) {
     // audio sampling frequency.
     set_sys_clock_khz(SYS_KHZ, true);
 
-    // Very high speed
+    // Very high speed. UART0 used for console activity
     stdio_uart_init_full(uart0, UART0_BAUD, CONSOLE_TX_PIN, CONSOLE_RX_PIN);
-    streaming_uart_setup();
+    // TEMP TEST
+    //stdio_uart_init_full(uart1, 115200, 4, 5);
 
     gpio_init(LED_PIN);
     gpio_set_dir(LED_PIN, GPIO_OUT);
@@ -493,6 +495,7 @@ int main(int argc, const char** argv) {
 
     // Enable audio processing 
     audio_setup(audio_proc);
+    streaming_uart_setup();
 
     int strobe = 0;
     bool liveDisplay = false;
