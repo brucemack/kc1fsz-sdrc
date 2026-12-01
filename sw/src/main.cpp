@@ -1,6 +1,6 @@
 /**
  * Software Defined Repeater Controller
- * Copyright (C) 2025, Bruce MacKinnon KC1FSZ
+ * Copyright (C) 2026, Bruce MacKinnon KC1FSZ
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -57,19 +57,36 @@ using namespace kc1fsz;
 // CONFIGURATION PARAMETERS
 // ===========================================================================
 //
-static const char* VERSION = "V1.1 2025-11-23";
+static const char* VERSION = "V1.2 2026-12-01";
+
+// THIS IS THE SETUP FOR DIGITAL-2
+// -------------------------------
+//#define LED_PIN (PICO_DEFAULT_LED_PIN)
+//#define R0_COS_PIN (14)
+//#define R0_CTCSS_PIN (13)
+//#define R0_PTT_PIN (12)
+//#define R1_COS_PIN (17)
+//#define R1_CTCSS_PIN (16)
+//#define R1_PTT_PIN (15)
+//#define LED2_PIN (18)
+
+// THIS IS THE SETUP FOR DIGITAL-3 (2026-01) 
+// -------------------------------------------
 #define LED_PIN (PICO_DEFAULT_LED_PIN)
 #define R0_COS_PIN (14)
 #define R0_CTCSS_PIN (13)
 #define R0_PTT_PIN (12)
-#define R1_COS_PIN (17)
-#define R1_CTCSS_PIN (16)
+#define R1_COS_PIN (0)
+#define R1_CTCSS_PIN (1)
 #define R1_PTT_PIN (15)
-#define LED2_PIN (18)
+#define LED2_PIN (19)
+#define LED3_PIN (18)
+#define CONSOLE_TX_PIN (16)
+#define CONSOLE_RX_PIN (17)
+#define UART0_BAUD (115200)
 
 // System clock rate
 #define SYS_KHZ (153600)
-//#define SYS_KHZ (129600)
 #define WATCHDOG_INTERVAL_MS (2000)
 
 // ===========================================================================
@@ -362,12 +379,17 @@ int main(int argc, const char** argv) {
     // audio sampling frequency.
     set_sys_clock_khz(SYS_KHZ, true);
 
-    stdio_init_all();
-
+    // Very high speed. UART0 used for console activity
+    stdio_uart_init_full(uart0, UART0_BAUD, CONSOLE_TX_PIN, CONSOLE_RX_PIN);
+    // TEMP TEST
+    //stdio_uart_init_full(uart1, 115200, 4, 5);
+    
     gpio_init(LED_PIN);
     gpio_set_dir(LED_PIN, GPIO_OUT);
     gpio_init(LED2_PIN);
     gpio_set_dir(LED2_PIN, GPIO_OUT);
+    gpio_init(LED3_PIN);
+    gpio_set_dir(LED3_PIN, GPIO_OUT);
     
     gpio_init(R0_COS_PIN);
     gpio_set_dir(R0_COS_PIN, GPIO_IN);
