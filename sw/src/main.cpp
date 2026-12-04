@@ -57,7 +57,7 @@ using namespace kc1fsz;
 // CONFIGURATION PARAMETERS
 // ===========================================================================
 //
-static const char* VERSION = "V1.2 2026-12-01";
+static const char* VERSION = "V1.2 2026-12-04";
 
 // THIS IS THE SETUP FOR DIGITAL-2
 // -------------------------------
@@ -81,13 +81,19 @@ static const char* VERSION = "V1.2 2026-12-01";
 #define R1_PTT_PIN (15)
 #define LED2_PIN (19)
 #define LED3_PIN (18)
+// UART0 for console
 #define CONSOLE_TX_PIN (16)
 #define CONSOLE_RX_PIN (17)
 #define UART0_BAUD (115200)
+// UART1 for digital audio
+#define UART1_TX_PIN (4)
+#define UART1_RX_PIN (5)
+#define UART1_BAUD (460800)
 
 // System clock rate
 #define SYS_KHZ (153600)
 #define WATCHDOG_INTERVAL_MS (2000)
+
 
 // ===========================================================================
 // DIAGNOSTIC COUNTERS/FLAGS
@@ -379,11 +385,15 @@ int main(int argc, const char** argv) {
     // audio sampling frequency.
     set_sys_clock_khz(SYS_KHZ, true);
 
-    // Very high speed. UART0 used for console activity
+    // UART0 used for STDIO console activity
     stdio_uart_init_full(uart0, UART0_BAUD, CONSOLE_TX_PIN, CONSOLE_RX_PIN);
-    // TEMP TEST
-    //stdio_uart_init_full(uart1, 115200, 4, 5);
-    
+
+    // UART1 used for digital audio 
+    uart_init(uart1, UART1_BAUD);
+    gpio_set_function(UART1_TX_PIN, GPIO_FUNC_UART);
+    gpio_set_function(UART1_RX_PIN, GPIO_FUNC_UART);
+    uart_set_format(uart1, 8, 1, UART_PARITY_NONE);
+
     gpio_init(LED_PIN);
     gpio_set_dir(LED_PIN, GPIO_OUT);
     gpio_init(LED2_PIN);
@@ -628,6 +638,9 @@ int main(int argc, const char** argv) {
             else if (c == 'i') {
                 txCtl0.forceId();
                 txCtl1.forceId();
+            }
+            else if (c == '1') {
+                uart_puts(uart1, "Digital audio port test\r\n");
             }
         }
 
