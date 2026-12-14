@@ -447,11 +447,11 @@ char AudioCore::getLastDtmfDetection() {
 #ifdef PICO_BUILD
     uint32_t i = save_and_disable_interrupts();
 #endif
-    char d = _dtmfDetector.popDetection();
+    DTMFDetector2::Detection d = _dtmfDetector.popDetection();
 #ifdef PICO_BUILD
     restore_interrupts(i);
 #endif
-    return d;
+    return d.vsc.symbol;
 }
 
 }

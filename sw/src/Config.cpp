@@ -34,75 +34,96 @@ void Config::setFactoryDefaults(Config* cfg) {
     cfg->magic = CONFIG_VERSION;
 
     // General
-    strcpyLimited(cfg->general.callSign, "KC1FSZ", Config::callSignMaxLen);
+    strcpyLimited(cfg->general.callSign, "W1TKZ", Config::callSignMaxLen);
     strcpyLimited(cfg->general.pass, "781", Config::passMaxLen);
     cfg->general.repeatMode = 2;
     cfg->general.diagFreq = 1000;
     cfg->general.diagLevel = -10;
     cfg->general.idRequiredInt = 10 * 60;
 
-    // Receiver
-    cfg->rx0.cosMode = 3;
+    // Receiver 0
+    cfg->rx0.cosMode = 1;
     cfg->rx0.cosActiveTime = 25;
-    cfg->rx0.cosInactiveTime = 250;
+    cfg->rx0.cosInactiveTime = 100;
     // This is in dB!
-    cfg->rx0.cosLevel = -40;
-    // Soft
-    cfg->rx0.toneMode = 0;
+    cfg->rx0.cosLevel = -20;
+    cfg->rx0.toneMode = 1;
     cfg->rx0.toneActiveTime = 50;
-    cfg->rx0.toneInactiveTime = 150;
+    cfg->rx0.toneInactiveTime = 100;
     // This is in dB!
-    cfg->rx0.toneLevel = -60;
+    cfg->rx0.toneLevel = -20;
     cfg->rx0.toneFreq = 123;
     // This is in dB!
-    cfg->rx0.gain = 0;
+    cfg->rx0.gain = 6.0;
     cfg->rx0.delayTime = 0;
     cfg->rx0.agcMode = 1;
     cfg->rx0.agcLevel = -10;
     cfg->rx0.dtmfDetectLevel = -50;
     cfg->rx0.deemphMode = 0;
-    cfg->rx1 = cfg->rx0;
 
-    cfg->rx0.cosMode = 0;
-    cfg->rx0.toneMode = 3;
+    // Receiver 1 (differences from RX0)
+    cfg->rx1.cosMode = 2;
+    cfg->rx1.cosActiveTime = 25;
+    cfg->rx1.cosInactiveTime = 100;
+    // This is in dB!
+    cfg->rx1.cosLevel = -40;
+    cfg->rx1.toneMode = 0;
+    cfg->rx1.toneActiveTime = 50;
+    cfg->rx1.toneInactiveTime = 100;
+    // This is in dB!
+    cfg->rx1.toneLevel = -60;
+    cfg->rx1.toneFreq = 88.5;
+    // This is in dB!
+    cfg->rx1.gain = 0.0;
+    cfg->rx1.delayTime = 0;
+    cfg->rx1.agcMode = 1;
+    cfg->rx1.agcLevel = -10;
+    cfg->rx1.deemphMode = 1;
 
-    // Transmitter
-    cfg->tx0.enabled = false;
+    // Transmitter 0
+    cfg->tx0.enabled = true;
+    cfg->tx0.enabled2 = true;
     cfg->tx0.toneMode = 0;
     // This is in dB!
     cfg->tx0.toneLevel = -16;
     cfg->tx0.toneFreq = 123;
     // This is in dB!
     cfg->tx0.gain = 0;
-    cfg->tx0.enabled2 = true;
-    cfg->tx0.ctMode = 0;
+    cfg->tx0.ctMode = 2;
 
-    cfg->tx1.enabled = false;
-    cfg->tx1.toneMode = 0;
+    // Transmitter 1
+    cfg->tx1.enabled = true;
+    cfg->tx1.enabled2 = true;
+    cfg->tx1.toneMode = 1;
     // This is in dB!
-    cfg->tx1.toneLevel = -16;
+    cfg->tx1.toneLevel = -25;
     cfg->tx1.toneFreq = 88.5;
     // This is in dB!
     cfg->tx1.gain = 0;
-    cfg->tx1.enabled2 = true;
 
-    // Controller
+    // Controller 0
     cfg->txc0.timeoutTime = 120 * 1000;
     cfg->txc0.lockoutTime = 60 * 1000;
     cfg->txc0.hangTime = 1500;
-    cfg->txc0.ctLevel = -10;
-    cfg->txc0.idMode = 0;
+    cfg->txc0.ctLevel = -15;
+    cfg->txc0.idMode = 1;
     cfg->txc0.idLevel = -15;
     for (unsigned i = 0; i < Config::maxReceivers; i++)
         cfg->txc0.rxEligible[i] = false;
-    cfg->txc0.rxEligible[0] = true;
-    cfg->txc0.rxEligible[1] = true;
-    cfg->txc1 = cfg->txc0;
-
-    // Cross-band setup
-    cfg->txc0.idMode = 1;
     cfg->txc0.rxEligible[0] = false;
-    cfg->txc1.rxEligible[1] = false;
+    cfg->txc0.rxEligible[1] = true;
+
+    // Controller 1
+    cfg->txc1.timeoutTime = 120 * 1000;
+    cfg->txc1.lockoutTime = 60 * 1000;
+    cfg->txc1.hangTime = 1500;
+    cfg->txc1.ctLevel = -15;
+    cfg->txc1.idMode = 1;
+    cfg->txc1.idLevel = -15;
+    for (unsigned i = 0; i < Config::maxReceivers; i++)
+        cfg->txc1.rxEligible[i] = false;
+    cfg->txc1.rxEligible[0] = false;
+    cfg->txc1.rxEligible[1] = true;
 }
 
 void Config::_showRx(const Config::ReceiveConfig* cfg,

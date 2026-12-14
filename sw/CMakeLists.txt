@@ -3,7 +3,16 @@ cmake_minimum_required(VERSION 3.13)
 if (HOST)
 # Nothing
 else()
+
+# Tell pico_sdk_import.cmake to pull the SDK from GitHub
+set(PICO_SDK_FETCH_FROM_GIT ON)
+# Optional: Pin a specific release tag or branch (defaults to "master")
+# set(PICO_SDK_FETCH_FROM_GIT_TAG "2.3.1")
+# Optional: Specify where to store the downloaded SDK (defaults to the build directory)
+# set(PICO_SDK_FETCH_FROM_GIT_PATH "https://github.com/raspberrypi/pico-sdk")
+
 include(pico_sdk_import.cmake)
+
 endif()
 
 project(kc1fsz-sdrc C CXX ASM)

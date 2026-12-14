@@ -30,7 +30,7 @@ namespace kc1fsz {
  */
 struct Config {
 
-    const static int CONFIG_VERSION = 0xbabe + 17;
+    const static int CONFIG_VERSION = 0xbabe + 19;
     const static int CONFIG_SIZE = 512;
 
     const static int callSignMaxLen = 16;
