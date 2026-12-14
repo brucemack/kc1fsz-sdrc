@@ -42,6 +42,11 @@ Build PICO targets:
     cmake -DPICO_BOARD=pico2 ..
     make main
     
+Rebooting Via SWD Interface
+===========================
+
+    sudo ~/openocd/src/openocd -s ~/openocd/tcl -f interface/cmsis-dap.cfg -f target/rp2350.cfg -c "adapter speed 5000" -c "init; reset"
+
 Flashing
 ========
 
