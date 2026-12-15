@@ -78,6 +78,7 @@ void Config::setFactoryDefaults(Config* cfg) {
     cfg->rx1.delayTime = 0;
     cfg->rx1.agcMode = 1;
     cfg->rx1.agcLevel = -10;
+    cfg->rx1.dtmfDetectLevel = -50;
     cfg->rx1.deemphMode = 1;
 
     // Transmitter 0
@@ -100,6 +101,7 @@ void Config::setFactoryDefaults(Config* cfg) {
     cfg->tx1.toneFreq = 88.5;
     // This is in dB!
     cfg->tx1.gain = 0;
+    cfg->tx1.ctMode = 3;
 
     // Controller 0
     cfg->txc0.timeoutTime = 120 * 1000;

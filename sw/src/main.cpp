@@ -64,7 +64,7 @@ using namespace kc1fsz;
 // CONFIGURATION PARAMETERS
 // ===========================================================================
 //
-static const char* VERSION = "V1.2 2026-01-31";
+static const char* VERSION = "V1.3 2026-12-15";
 
 /*
 // THIS IS THE SETUP FOR DIGITAL-2 (2025-05 B) 
@@ -98,7 +98,7 @@ static const char* VERSION = "V1.2 2026-01-31";
 // System clock rate
 #define SYS_KHZ (153600)
 #define WATCHDOG_INTERVAL_MS (2000)
-#define UART0_BAUD (460800)
+#define UART0_BAUD (115200)
 
 // ===========================================================================
 // DIAGNOSTIC COUNTERS/FLAGS
