@@ -20,6 +20,8 @@
 #include <cstdint>
 #include <functional>
 
+#include "NetworkAudioFrame.h"
+
 // The audio samples plus a 16-bit sequence number
 // NOTE: This should match sizeof(NetworkAudioFrame)
 #define PAYLOAD_SIZE (160 * 2 + 2)
@@ -32,26 +34,6 @@
 #define NETWORK_MESSAGE_SIZE (1 + FLAGS_LEN + PAYLOAD_SIZE + COBS_OVERHEAD + CRC_LEN)
 
 namespace kc1fsz {
-
-/**
- * The digital audio frames transmitted across the network use this structure
-*/
-struct NetworkAudioFrame {
-
-    // Size of audio frame in bytes
-    static const unsigned audioLen = 160 * 2;
-    // Audio is in 8K LE format
-    uint8_t audio[audioLen];
-    // #### TODO: CHECK ENDIAN
-    uint16_t seq;
-
-    bool isSilent() const {
-        for (unsigned i = 0; i < audioLen; i++)
-            if (audio[i] != 0) 
-                return false;
-        return true;
-    }
-};
 
 static_assert(sizeof(NetworkAudioFrame) == PAYLOAD_SIZE);
 
