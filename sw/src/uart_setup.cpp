@@ -217,7 +217,7 @@ static void startTxDMAIfPossible() {
     TxDmaLength = TxBufLen;
 }
 
-void networkAudioReceiveIfAvailable(receive_processor cb) {
+void networkAudioReceiveIfAvailable(payloadReceiveProcessor cb) {
 
     if (!enabled) 
         return;
@@ -250,7 +250,7 @@ void networkAudioReceiveIfAvailable(receive_processor cb) {
     rxBufHandler.processRxBuf(
         dmaWritePtr,
         // This callback is fired for each **complete** message pulled from the circular
-        // buffer. The header byte/CRC are NOT included.
+        // buffer. The header byte/CRC are NOT included in the payload sent to the callback.
         [cb](const uint8_t* decodedBuf, unsigned decodedLen) {
             cb(decodedBuf, decodedLen);
             RxFrameCount++;
@@ -264,7 +264,7 @@ void networkAudioSend(const uint8_t* frame, unsigned len) {
     if (enabled) {
         assert(len == PAYLOAD_SIZE);
 
-        // Encode the message in COBS format
+        // Encode the message in COBS format and add a CRC
         uint8_t txFrame[NETWORK_MESSAGE_SIZE];
         DigitalAudioPortRxHandler::encodeMsg(frame, PAYLOAD_SIZE,
             txFrame, NETWORK_MESSAGE_SIZE);

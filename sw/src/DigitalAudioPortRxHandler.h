@@ -20,8 +20,11 @@
 #include <cstdint>
 #include <functional>
 
+// The audio samples plus a 16-bit sequence number
+// NOTE: This should match sizeof(NetworkAudioFrame)
+#define PAYLOAD_SIZE (160 * 2 + 2)
+
 #define HEADER_CODE (0)
-#define PAYLOAD_SIZE (160 * 2)
 #define FLAGS_LEN (2)
 #define COBS_OVERHEAD (2)
 // 16-bit CRC with extra to avoid zeros
@@ -29,6 +32,28 @@
 #define NETWORK_MESSAGE_SIZE (1 + FLAGS_LEN + PAYLOAD_SIZE + COBS_OVERHEAD + CRC_LEN)
 
 namespace kc1fsz {
+
+/**
+ * The digital audio frames transmitted across the network use this structure
+*/
+struct NetworkAudioFrame {
+
+    // Size of audio frame in bytes
+    static const unsigned audioLen = 160 * 2;
+    // Audio is in 8K LE format
+    uint8_t audio[audioLen];
+    // #### TODO: CHECK ENDIAN
+    uint16_t seq;
+
+    bool isSilent() const {
+        for (unsigned i = 0; i < audioLen; i++)
+            if (audio[i] != 0) 
+                return false;
+        return true;
+    }
+};
+
+static_assert(sizeof(NetworkAudioFrame) == PAYLOAD_SIZE);
 
 /**
  * Contains the read pointer for the circular receive buffer. The
@@ -53,7 +78,7 @@ public:
      * taken from a DMA controller or something.
      */
     void processRxBuf(unsigned nextWrPtr,
-        std::function<void(const uint8_t* msg, unsigned msgLen)> cb);
+        std::function<void(const uint8_t* payload, unsigned payloadLen)> cb);
 
     /**
      * @returns The number of clean messages received.
@@ -95,7 +120,7 @@ private:
 
     void _processEncodedMsg(
         const uint8_t* encodedBuf, unsigned encodedBufLen,
-        std::function<void(const uint8_t* msg, unsigned msgLen)> cb);
+        std::function<void(const uint8_t* payload, unsigned payloadLen)> cb);
 
     uint8_t* const _rxBuf;
     const unsigned _rxBufSize;

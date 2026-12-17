@@ -54,6 +54,7 @@ When targeting RP2350 (Pico 2), command used to load code onto the board:
 #include "AudioCoreOutputPortStd.h"
 #include "CommandProcessor.h"
 #include "DigitalAudioPort.h"
+#include "DigitalAudioPortRxHandler.h"
 
 #include "i2s_setup.h"
 #include "uart_setup.h"
@@ -64,7 +65,7 @@ using namespace kc1fsz;
 // CONFIGURATION PARAMETERS
 // ===========================================================================
 //
-static const char* VERSION = "V1.3 2026-12-15";
+static const char* VERSION = "V1.3 2026-12-17";
 
 /*
 // THIS IS THE SETUP FOR DIGITAL-2 (2025-05 B) 
@@ -123,6 +124,10 @@ static AudioCore core1(1, 3, clock);
 // This core is the digital audio input port
 static DigitalAudioPort core2(2, 3, clock);
 
+// A counter of the number of digital audio frames transmitted on the serial
+// port
+static uint16_t audioFramesSent = 0;
+
 // The console can work in one of three modes:
 // 
 // Log    - A stream of log/diagnostic messages (default)
@@ -142,8 +147,16 @@ public:
     bool isWritable() const { return true; }
 };
 
-static void __not_in_flash_func(network_audio_proc)(const uint8_t* buf, unsigned bufLen) {
-    core2.loadNetworkAudio(buf, bufLen);
+// This callback is fired whenever a complete audio frame is received over the 
+// digital audio port.
+static void __not_in_flash_func(network_audio_proc)(const uint8_t* buf, unsigned bufLen) {   
+    // Unpack the network audio frame 
+    assert(bufLen == sizeof(NetworkAudioFrame));
+    NetworkAudioFrame frame;
+    memcpy(&frame, buf, bufLen);
+    // #### TODO: CHECK THE SEQUENCE NUMBER
+    // Pass the audio samples into the audio core 
+    core2.loadNetworkAudio(frame.audio, frame.audioLen);
 }
 
 // ****************************************************************************
@@ -173,23 +186,17 @@ static void audio_proc(const int32_t* r0_samples, const int32_t* r1_samples,
     // There is no DAC output in this case:
     core2.cycleTx(cross_ins);
 
+    // Check to see if a frame of audio is ready to be sent across the digital
+    // audio port.
     if (core2.isNetworkAudioPending()) {
-
-        // Take the resulting audio and pass it back onto the network.
-        const unsigned networkAudioFrameLen = 160 * 2;
-        uint8_t audio8KLE[networkAudioFrameLen];
-        core2.extractNetworkAudio(audio8KLE, networkAudioFrameLen);
-
-        // Check for silence
-        bool nonZeroFound = false;
-        for (unsigned i = 0; i < networkAudioFrameLen; i++) {
-            if (audio8KLE[i] != 0) {
-                nonZeroFound = true;
-                break;
-            }
+        // Pack audio samples into a frame
+        NetworkAudioFrame frame;
+        core2.extractNetworkAudio(frame.audio, frame.audioLen);
+        // If not silence then increment sequence and transmit to peer
+        if (!frame.isSilent()) {
+            frame.seq = audioFramesSent++;
+            networkAudioSend((uint8_t*)&frame, sizeof(frame));
         }
-        if (nonZeroFound)
-            networkAudioSend(audio8KLE, networkAudioFrameLen);
     }
 }
 

@@ -40,7 +40,7 @@ DigitalAudioPortRxHandler::DigitalAudioPortRxHandler(uint8_t* rxBuf, unsigned rx
 }
 
 void DigitalAudioPortRxHandler::processRxBuf(unsigned nextWrPtr,
-    std::function<void(const uint8_t* msg, unsigned msgLen)> cb) {
+    std::function<void(const uint8_t* payload, unsigned payloadLen)> cb) {
 
     bool firedCb = false;
 
@@ -68,7 +68,7 @@ void DigitalAudioPortRxHandler::processRxBuf(unsigned nextWrPtr,
 
 void DigitalAudioPortRxHandler::_processEncodedMsg(
     const uint8_t* encodedBuf, unsigned encodedBufLen,
-    std::function<void(const uint8_t* msg, unsigned msgLen)> cb) {
+    std::function<void(const uint8_t* payload, unsigned payloadLen)> cb) {
 
     assert(encodedBufLen == NETWORK_MESSAGE_SIZE);
 
