@@ -65,7 +65,7 @@ using namespace kc1fsz;
 // CONFIGURATION PARAMETERS
 // ===========================================================================
 //
-static const char* VERSION = "V1.3 2026-12-17";
+static const char* VERSION = "V1.3 2026-12-18";
 
 /*
 // THIS IS THE SETUP FOR DIGITAL-2 (2025-05 B) 
@@ -620,9 +620,12 @@ int main(int argc, const char** argv) {
     // Force initial config transfer
     transferConfig(config, rx0, rx1, tx0, tx1, txCtl0, txCtl1, core0, core1, acop0, acop1);
 
-    // ===== Main Event Loop =================================================
-
     printf("\033[?25h");
+
+    // ##### TEMPORARY FOR TEST
+    //rx0.setForceActive(true);
+
+    // ===== Main Event Loop =================================================
 
     while (true) { 
 

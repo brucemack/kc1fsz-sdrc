@@ -117,6 +117,7 @@ add_executable(main
   src/AudioCoreOutputPortStd.cpp
   src/DigitalAudioPort.cpp
   src/DigitalAudioPortRxHandler.cpp
+  src/NetworkAudioFrame.cpp
   radlib/util/dsp_util.cpp  
   kc1fsz-tools-cpp/src/Common.cpp
   kc1fsz-tools-cpp/src/CommandShell.cpp

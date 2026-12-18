@@ -1,6 +1,6 @@
 /**
  * Digital Repeater Controller
- * Copyright (C) 2025, Bruce MacKinnon KC1FSZ
+ * Copyright (C) 2026, Bruce MacKinnon KC1FSZ
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -47,7 +47,10 @@ public:
     }
 
     bool get() const { 
-        if (_useHw)
+        // This case used for testing only
+        if (_forceOn)
+            return true;
+        else if (_useHw)
             return _hwValue.get();
         else 
             // TODO: when COS is completely disabled (mode=0)
@@ -57,6 +60,7 @@ public:
 
     void setUseHw(bool b) { _useHw = b; }
     void setThresholdRms(float rms) { _thresholdRms = rms; }
+    void setForceOn(bool b) { _forceOn = b; }
 
 private:
 
@@ -64,6 +68,7 @@ private:
     AudioCore& _core;
     bool _useHw = true;
     float _thresholdRms = 0.1;
+    bool _forceOn = false;
 };
 
 /**
@@ -162,6 +167,8 @@ public:
     virtual void setDtmfDetectLevel(float dbfs) { _core.setDtmfDetectLevel(dbfs); }
 
     virtual void setDeemphMode(uint32_t mode) { _core.setDeemphMode(mode); }
+
+    void setForceActive(bool b) { _cosValue.setForceOn(b); }
 
 private:
 
