@@ -620,6 +620,9 @@ int main(int argc, const char** argv) {
     // Force initial config transfer
     transferConfig(config, rx0, rx1, tx0, tx1, txCtl0, txCtl1, core0, core1, acop0, acop1);
 
+    // Reset
+    printf("\033c");
+    // Show cursor
     printf("\033[?25h");
 
     // ##### TEMPORARY FOR TEST
@@ -642,6 +645,8 @@ int main(int argc, const char** argv) {
                 log.setEnabled(false);
                 shell.reset();
             } else if (c == 's') {
+                // Reset
+                printf("\033c");
                 // Clear off the status screen
                 printf("\033[2J");
                 // Hide cursor
